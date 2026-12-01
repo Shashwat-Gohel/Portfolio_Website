@@ -47,42 +47,65 @@ export const PROJECTS: Project[] = [
         "Integrated seamless Stripe PCI-compliant billing for triaged care"
       ],
       cloneGuide: [
-        { step: "Clone Ecosystem", command: "git clone https://github.com/ShashwatGohel/MediCare-Software_Engineering_Project.git" },
+        { step: "Clone Ecosystem", command: "git clone https://github.com/Shashwat-Gohel/MediCare-Software_Engineering_Project.git" },
         { step: "Rapid Orchestration", command: "docker-compose up --build" },
         { step: "Backend Setup", command: "cd backend && npm install" },
         { step: "Frontend Launch", command: "cd frontend && npm run dev" },
         { step: "Start ML Service", command: "cd ml-service && python app.py" }
       ],
-      githubLink: "https://github.com/ShashwatGohel/MediCare-Software_Engineering_Project"
+      githubLink: "https://github.com/Shashwat-Gohel/MediCare-Software_Engineering_Project"
     }
   },
   {
-    id: "helix",
-    title: "Helix",
-    description: "Backend-focused load balancer simulator and reverse proxy with real-time terminal metrics, health monitoring, and rate limiting.",
-    tech: ["Node.js", "HTTP/TCP", "Load Balancing", "Rate Limiting", "TUI"],
+    id: "edgemesh",
+    title: "EdgeMesh",
+    description: "Distributed, multi-region CDN and edge caching simulator with two-tier caching, geo-and-load-aware routing, and real-time telemetry.",
+    tech: ["TypeScript", "Node.js", "Express", "Redis", "Socket.IO", "React"],
     category: "sde",
     details: {
-      introduction: "Helix is a backend-focused terminal application that simulates how modern load balancers distribute incoming traffic across multiple backend servers using different scheduling algorithms.",
+      introduction: "EdgeMesh is a distributed, multi-region CDN and edge caching simulator designed and built solo over a month (Jun–Jul 2026) to understand how content delivery works under the hood: how requests are routed to the nearest edge node, cached there, and sent to the origin on a miss.",
       features: [
-        "Interactive Terminal Dashboard: Real-time infrastructure metrics, request routing, and server health monitoring.",
-        "Automatic Failover & Overload Detection: Automatically routes traffic away from unhealthy SDE backend instances.",
-        "Real HTTP Reverse Proxying: Directs live incoming traffic to active backend servers in Node.js.",
-        "Rate Limiting & Scaling: Supports token-bucket/leaky-bucket rate limiting and horizontal auto-scaling with bounded overflow queues."
+        "Two-Tier Edge Caching: L1 Redis with 300s TTL, backed by L2 local disk.",
+        "Geo-and-Load-Aware Routing: Weighted routing (0.7 × Haversine distance + 30 × CPU load %) with origin fallback.",
+        "Distributed Request Tracing: End-to-end request tracking via X-Request-ID.",
+        "Health & Telemetry: Heartbeat-based health monitoring and real-time Socket.IO telemetry."
       ],
-      techStackDetailed: ["Node.js", "HTTP Reverse Proxy", "Token-Bucket / Leaky-Bucket", "Concurrency & Events", "Interactive TUI / CLI", "JSON Reporting"],
-      requirements: ["Node.js >= 18", "Terminal environment"],
+      techStackDetailed: ["TypeScript", "Node.js", "Express Microservices", "Redis", "Socket.IO", "React", "Vite"],
+      requirements: ["Node.js", "Redis"],
       achievements: [
-        "Engineered real HTTP reverse proxying simulation in Node.js handling concurrent connections",
-        "Implemented custom rate limiting and auto-scaling algorithms with bounded backpressure",
-        "Developed a responsive CLI dashboard for live monitoring and JSON session exports"
+        "Simulated client traffic across 8 global edge regions",
+        "Measured cache hit/miss behavior, routing latency, and load-based traffic shedding"
       ],
       cloneGuide: [
-        { step: "Clone Repository", command: "git clone https://github.com/ShashwatGohel/Helix.git" },
-        { step: "Navigate to Directory", command: "cd Helix" },
-        { step: "Launch Simulation", command: "node .\\server.js" }
+        { step: "Clone Repository", command: "git clone https://github.com/Shashwat-Gohel/EdgeMesh.git" }
       ],
-      githubLink: "https://github.com/ShashwatGohel/Helix"
+      githubLink: "https://github.com/Shashwat-Gohel/EdgeMesh"
+    }
+  },
+  {
+    id: "dedupe",
+    title: "dedupe",
+    description: "Parallel duplicate-file finder CLI written in Rust using size grouping, BLAKE3 chunked hashing, and a thread worker pool.",
+    tech: ["Rust", "BLAKE3", "Concurrency", "mpsc", "TUI"],
+    category: "sde",
+    details: {
+      introduction: "dedupe is a parallel duplicate-file finder CLI written in Rust, built as a focused one-day systems project to learn how to make file scanning fast. It walks a directory tree and finds files with identical content without hashing everything by grouping files by size first and only hashing remaining candidates.",
+      features: [
+        "Size-First Filtering: Groups files by size before hashing to skip non-duplicate candidates.",
+        "Chunked Parallel Hashing: Uses BLAKE3 for fast, chunked, parallel content hashing.",
+        "Worker Pool Pipeline: Thread worker pool passing work through mpsc channels.",
+        "Snapshot Diffing & TUI: Compare scans over time and browse results in a Windows TUI."
+      ],
+      techStackDetailed: ["Rust", "BLAKE3", "mpsc Channels", "Thread Worker Pool", "Windows TUI"],
+      requirements: ["Rust / Cargo"],
+      achievements: [
+        "Skipped 93.6% of files before hashing, making scans 8.95× faster",
+        "Achieved a 2.70× speedup running on 8 threads"
+      ],
+      cloneGuide: [
+        { step: "Clone Repository", command: "git clone https://github.com/Shashwat-Gohel/dedupe.git" }
+      ],
+      githubLink: "https://github.com/Shashwat-Gohel/dedupe"
     }
   },
   {
@@ -107,43 +130,13 @@ export const PROJECTS: Project[] = [
         "Implemented real-time proctored session telemetry via WebSocket communication"
       ],
       cloneGuide: [
-        { step: "Clone Repository", command: "git clone https://github.com/ShashwatGohel/CodeArena-Ahmedabad-University-Coding-Platform.git" },
+        { step: "Clone Repository", command: "git clone https://github.com/Shashwat-Gohel/CodeArena-Ahmedabad-University-Coding-Platform.git" },
         { step: "Install Dependencies", command: "npm install" },
         { step: "Configure Environment", command: "cp .env.example .env" },
         { step: "Spin up Containers", command: "docker-compose up -d" },
         { step: "Start Platform", command: "npm run dev" }
       ],
-      githubLink: "https://github.com/ShashwatGohel/CodeArena-Ahmedabad-University-Coding-Platform"
-    }
-  },
-  {
-    id: "kyc-chain",
-    title: "Decentralized KYC",
-    description: "Hash-based document verification system using ZK-Proofs.",
-    tech: ["Solidity", "Hardhat", "Ether.js", "Zk-SNARKs"],
-    category: "sde",
-    details: {
-      introduction: "A privacy-preserving KYC solution enabling users to prove their identity without revealing sensitive underlying data using Zero-Knowledge Proofs.",
-      features: [
-        "On-chain ZK-SNARK verification",
-        "Decentralized storage via IPFS/Pinata",
-        "Soulbound Token (SBT) identity minting",
-        "Multi-signature admin governance"
-      ],
-      techStackDetailed: ["Solidity", "Hardhat", "Circom 2.0", "SnarkJS", "React", "Ethers.js"],
-      requirements: ["Node.js >= 16", "Metamask Wallet", "Alchemy/Infura API Key"],
-      achievements: [
-        "Gas-optimized circuits reducing verification cost by 30%",
-        "Successfully verified 500+ identities on Sepolia Testnet",
-      ],
-      cloneGuide: [
-        { step: "Clone Repo", command: "git clone https://github.com/ShashwatGohel/Decentralized_KYC_Blockchain.git" },
-        { step: "Install Dependencies", command: "npm install" },
-        { step: "Compile Circuits (Circom)", command: "sh scripts/compile-circuits.sh" },
-        { step: "Deploy Smart Contracts", command: "npx hardhat run scripts/deploy.js --network sepolia" },
-        { step: "Start DApp", command: "npm run dev" }
-      ],
-      githubLink: "https://github.com/ShashwatGohel/Decentralized_KYC_Blockchain"
+      githubLink: "https://github.com/Shashwat-Gohel/CodeArena-Ahmedabad-University-Coding-Platform"
     }
   },
   {
@@ -168,14 +161,14 @@ export const PROJECTS: Project[] = [
         "Developed a custom POS-style digital billing system for walk-in customers"
       ],
       cloneGuide: [
-        { step: "Clone Repository", command: "git clone https://github.com/ShashwatGohel/MediStock.git" },
+        { step: "Clone Repository", command: "git clone https://github.com/Shashwat-Gohel/MediStock.git" },
         { step: "Install Backend Deps", command: "cd backend && npm install" },
         { step: "Install Frontend Deps", command: "cd frontend && npm install" },
         { step: "Setup Environment", command: "touch backend/.env" },
         { step: "Start Dev Servers", command: "npm run dev (in both root folders)" }
       ],
       liveDemoLink: "https://medi-stock-theta.vercel.app/",
-      githubLink: "https://github.com/ShashwatGohel/MediStock"
+      githubLink: "https://github.com/Shashwat-Gohel/MediStock"
     }
   },
 
@@ -201,13 +194,13 @@ export const PROJECTS: Project[] = [
         "Engineered zero-config asset delivery logic for modern web apps"
       ],
       cloneGuide: [
-        { step: "Clone Repository", command: "git clone https://github.com/ShashwatGohel/Zeta_Layers_Website.git" },
+        { step: "Clone Repository", command: "git clone https://github.com/Shashwat-Gohel/Zeta_Layers_Website.git" },
         { step: "Initialize Environment", command: "npm install" },
         { step: "Launch Development", command: "npm run dev" },
         { step: "Deploy Snapshot", command: "npm run build" }
       ],
       liveDemoLink: "https://zetalayers.com",
-      githubLink: "https://github.com/ShashwatGohel/Zeta_Layers_Website"
+      githubLink: "https://github.com/Shashwat-Gohel/Zeta_Layers_Website"
     }
   },
   {
@@ -232,12 +225,12 @@ export const PROJECTS: Project[] = [
         "Optimized inference for rapid clinical review"
       ],
       cloneGuide: [
-        { step: "Clone Repo", command: "git clone https://github.com/ShashwatGohel/ML_2026_4_Data_Dominators.git" },
+        { step: "Clone Repo", command: "git clone https://github.com/Shashwat-Gohel/ML_2026_4_Data_Dominators.git" },
         { step: "Create Virtual Env", command: "python -m venv venv && source venv/bin/activate" },
         { step: "Install ML Packs", command: "pip install -r requirements.txt" },
         { step: "Run Analysis", command: "python predict.py --image test.jpg" }
       ],
-      githubLink: "https://github.com/ShashwatGohel/ML_2026_4_Data_Dominators"
+      githubLink: "https://github.com/Shashwat-Gohel/ML_2026_4_Data_Dominators"
     }
   },
   {
@@ -262,11 +255,11 @@ export const PROJECTS: Project[] = [
         "Demonstrated energy-optimized pathing with built-in recharge station logic"
       ],
       cloneGuide: [
-        { step: "Clone Repository", command: "git clone https://github.com/ShashwatGohel/AStar-Heuristics-Battery-Constrained-Rover.git" },
+        { step: "Clone Repository", command: "git clone https://github.com/Shashwat-Gohel/AStar-Heuristics-Battery-Constrained-Rover.git" },
         { step: "Locate Simulator", command: "cd AStar-Heuristics-Battery-Constrained-Rover" },
         { step: "Run Algorithm", command: "python Rover_Sim_2.py" }
       ],
-      githubLink: "https://github.com/ShashwatGohel/AStar-Heuristics-Battery-Constrained-Rover"
+      githubLink: "https://github.com/Shashwat-Gohel/AStar-Heuristics-Battery-Constrained-Rover"
     }
   },
   {
@@ -291,11 +284,11 @@ export const PROJECTS: Project[] = [
         "Discovered non-linear relationship between road curvature and risk"
       ],
       cloneGuide: [
-        { step: "Clone Core", command: "git clone https://github.com/ShashwatGohel/Road_Accident_Risk_Spark_GBT.git" },
+        { step: "Clone Core", command: "git clone https://github.com/Shashwat-Gohel/Road_Accident_Risk_Spark_GBT.git" },
         { step: "Environment Sync", command: "pip install -r requirements.txt" },
         { step: "Launch Notebook", command: "jupyter notebook" }
       ],
-      githubLink: "https://github.com/ShashwatGohel/Road_Accident_Risk_Spark_GBT"
+      githubLink: "https://github.com/Shashwat-Gohel/Road_Accident_Risk_Spark_GBT"
     }
   },
   {
